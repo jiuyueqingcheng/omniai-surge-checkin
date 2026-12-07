@@ -1,0 +1,7 @@
+#!name=OmniAI 每日签到
+#!desc=适用于 sub.omniai.cc：邮箱密码登录，先查状态再签到，复核奖励与余额。默认每日09:00，内置固定提交HTTPS脚本地址，无需另存JS或MITM。Surge iOS 5.9.0+ / Mac 5.5.0+。
+#!arguments=email:YOUR_EMAIL,password:YOUR_PASSWORD,checkin_hour:9,checkin_minute:0,enable:true,debug:false,script_url:https://cdn.jsdelivr.net/gh/jiuyueqingcheng/omniai-surge-checkin@4c224ea89b8dffe8bf4137376bcd990d51b58c01/omniai-checkin.js
+#!arguments-desc=email：网页登录邮箱；password：网页登录密码（不是API Key）。请将邮箱与密码进行URI编码后填写，编码不是加密。checkin_hour：0-23；checkin_minute：0-59；时间采用Surge设备时区。enable：签到开关；debug：脱敏调试开关。script_url已设置为本仓库固定提交的HTTPS脚本地址，通常无需修改；使用本地脚本时才改为omniai-checkin.js，并把JS放进Surge的profile配置目录。账号密码会保存在模块参数中，不要分享配置或截图。完整使用方式见仓库README。
+
+[Script]
+OmniAI签到 = type=cron,cronexp="{{{checkin_minute}}} {{{checkin_hour}}} * * *",script-path={{{script_url}}},argument=email={{{email}}}&password={{{password}}}&enable={{{enable}}}&debug={{{debug}}},timeout=90,wake-system=true
